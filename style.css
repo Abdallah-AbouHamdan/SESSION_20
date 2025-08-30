@@ -1,5 +1,232 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    padding: 15px;
+}
+
+.game-container {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    color: #ffdd00;
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px rgba(255, 221, 0, 0.5);
+    font-size: 1.5rem;
+}
+
+.path-type {
+    color: #ff9800;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.instructions {
+    color: #fff;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin: 0 auto 15px;
+    max-width: 100%;
+}
+
+.cube {
+    width: 25px;
+    height: 25px;
+    background-color: #444;
+    border: 2px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cube:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.start {
+    background-color: #ff5252;
+    border-color: #ff1744;
+    box-shadow: 0 0 10px #ff5252;
+}
+
+.finish {
+    background-color: #4caf50;
+    border-color: #2e7d32;
+    box-shadow: 0 0 10px #4caf50;
+}
+
+.path {
+    background-color: #2196f3;
+    border-color: #1976d2;
+}
+
+.error {
+    background-color: #ffeb3b;
+    border-color: #fbc02d;
+    box-shadow: 0 0 10px #ffeb3b;
+}
+
+.user-path {
+    background-color: #9c27b0;
+    border-color: #7b1fa2;
+    box-shadow: 0 0 8px #9c27b0;
+}
+
+.controls {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    box-shadow: 0 4px 0 #e65100;
+}
+
+button:hover {
+    background-color: #ffa726;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #e65100;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #e65100;
+}
+
+.audio-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.audio-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    background-color: #6a1b9a;
+    box-shadow: 0 3px 0 #4a148c;
+}
+
+.status {
+    color: #ffdd00;
+    font-weight: bold;
+    margin: 12px 0;
+    min-height: 24px;
+    font-size: 0.9rem;
+}
+
+.win-message {
+    color: #4caf50;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    text-shadow: 0 0 8px rgba(76, 175, 80, 0.7);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 0.7rem;
+}
+
+.legend-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    margin-right: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.path-types {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.path-type-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    background-color: #6a1b9a;
+    box-shadow: 0 3px 0 #4a148c;
+}
+
+.path-type-btn.active {
+    background-color: #9c27b0;
+    box-shadow: 0 3px 0 #7b1fa2;
+}
+
+@media (min-width: 400px) {
+    .cube {
+        width: 30px;
+        height: 30px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .controls {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 500px) {
+    .cube {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .game-container {
+        padding: 25px;
+    }
 }
